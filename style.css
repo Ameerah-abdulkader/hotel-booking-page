@@ -1,0 +1,710 @@
+/*main*/
+.active {
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 10px;
+}
+.rad {
+  border-radius: 5px;
+}
+.upper {
+  text-transform: uppercase;
+}
+p {
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.hidden {
+  display: none;
+}
+
+/*<weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name*/
+.fraunces /**pretty font*/ {
+  font-family: "Fraunces", serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 0;
+}
+
+/* <weight>: Use a value from 100 to 1000
+// <uniquifier>: Use a unique and descriptive class name
+.dm-sans {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+*/
+/*sidebar*/
+.dm-sans-300 {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
+/*not the sidebar*/
+.dm-mono-regular {
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+/*not the sidebar*/
+.dm-mono-medium {
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+/*body*/
+body {
+  background-color: hsl(30, 24%, 93%);
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: 1fr;
+  gap: 0;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+}
+
+/*side bar*/
+.side-bar {
+  padding: 1rem;
+  border: 1px solid rgb(139, 138, 138, 0.272);
+  display: flex;
+  flex-direction: column;
+}
+.logo {
+  border-bottom: 1px solid rgba(139, 138, 138, 0.272);
+  padding-bottom: 7px;
+}
+.without-burger {
+  display: none;
+}
+.without-burger .logo-w-out {
+  width: 4em;
+}
+.without-burger .burger {
+  width: 2em;
+  cursor: pointer;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: large;
+}
+
+ul li.bed::after {
+  content: "1";
+  position: absolute;
+  background-color: hsl(340, 48%, 52%);
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  right: 1rem;
+  top: 25%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: small;
+}
+
+ul li {
+  padding: 10px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 7px;
+  cursor: pointer;
+}
+ul li:not(.active):hover {
+  background-color: hsla(44, 70%, 78%, 0.151);
+  border-radius: 10px;
+  border: 2px solid hsl(15, 69%, 37%);
+}
+
+.weth-loc {
+  background-color: rgba(255, 192, 203, 0);
+  margin-top: auto;
+}
+.weather {
+  background-color: hsl(44.72deg, 82.81%, 74.9%);
+  display: flex;
+  flex-direction: column;
+  padding: 15px 15px;
+  font-family: "DM Mono", monospace;
+  font-size: 14px;
+  color: rgb(44, 44, 44);
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset -1px -2px 8px rgba(51, 51, 51, 0.15);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+.weather:hover {
+  transform: scale(1.03);
+}
+.weather::after {
+  content: "";
+  position: absolute;
+  background-color: hsl(36, 71%, 59%);
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  right: -21px;
+  top: -26px;
+}
+.weather::before {
+  content: "";
+  position: absolute;
+  background-color: hsl(36, 87%, 64%);
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  right: -23px;
+  top: -35px;
+  z-index: 1;
+}
+.weather .num-temp {
+  font-family: "Fraunces", serif;
+  font-size: xx-large;
+  padding: 10px 0px;
+  z-index: 10;
+}
+.location {
+  font-family: "DM Mono", monospace;
+  font-size: 14px;
+  color: rgb(139, 138, 138);
+  border-top: 1px dashed rgb(139, 138, 138);
+  padding-top: 10px;
+}
+.location p {
+  margin: 0;
+}
+.location p:first-child {
+  margin-bottom: 10px;
+}
+.location p:last-child {
+  margin-top: 10px;
+}
+/*sidebar end*/
+
+/*the-rest*/
+/*header start*/
+.the-rest {
+  padding: 20px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: xx-large;
+  font-weight: normal;
+}
+header h1 span {
+  color: hsl(15, 69%, 37%);
+  font-style: italic;
+}
+header p {
+  font-family: "DM Mono", monospace;
+  font-size: 14px;
+  color: rgb(139, 138, 138);
+}
+
+.right button {
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: bold;
+}
+.right .print {
+  border: 1px solid rgb(139, 138, 138, 0.272);
+}
+.right .add {
+  color: white;
+  background-color: hsl(33, 15%, 15%);
+  margin-left: 5px;
+}
+/*header end*/
+/*cards start*/
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 65%;
+  margin: 20px auto;
+  cursor: pointer;
+  position: relative;
+}
+.cards::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-image: url(./assets/images/illustration-sun.svg);
+  background-size: contain; /* or cover */
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 50%;
+  height: 30%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cards:hover .rece {
+  transform: rotate(5deg) translateX(-60px);
+}
+.cards:hover .note {
+  transform: rotate(-5deg) translateX(60px);
+}
+
+.cards .rece {
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 1rem;
+  padding: 30px;
+  transform: rotate(-5deg);
+  transition: transform 0.3s ease;
+  box-shadow: 1px 5px 10px 6px rgb(232 230 230);
+}
+
+/*rece head start*/
+.cards .rece .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "DM Mono", monospace;
+  border-bottom: 1px dotted rgb(207, 205, 205);
+}
+
+.cards .rece .head .head-left p {
+  font-size: 12px;
+  color: rgb(139, 138, 138);
+}
+.cards .rece .head .head-left h4 {
+  font-family: "Fraunces", serif;
+  font-size: large;
+  font-weight: normal;
+  margin: 5px 0 10px;
+}
+.cards .rece .head .head-right {
+  text-align: right;
+  font-size: 12px;
+  color: rgb(139, 138, 138);
+}
+/*rece head done*/
+/*rece body start*/
+
+.rece .body .body-up {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0px;
+  border-bottom: 1px dotted rgb(207, 205, 205);
+}
+.rece .body .body-up .body-up-left,
+.body-up-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.rece .body-up-left .check,
+.body-up-right .check {
+  font-size: 12px;
+  color: rgb(139, 138, 138);
+  font-family: "DM Mono", monospace;
+}
+.rece .body-up-left .date,
+.body-up-right .date,
+.rece .foot .date {
+  font-family: "Fraunces", serif;
+  font-size: x-large;
+  font-weight: normal;
+  margin: 7px 0px;
+}
+.rece .body-up-left .day,
+.body-up-right .day {
+  font-size: 12px;
+  color: rgb(139, 138, 138);
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+}
+
+.rece .body .body-down {
+  padding: 15px 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  border-bottom: 1px solid hsl(34, 14%, 30%);
+}
+.rece .body .body-down div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+}
+.rece .body .body-down .tax {
+  color: rgb(69, 68, 68);
+}
+/*rece body end*/
+
+/*rece foot start*/
+.rece .foot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 10px;
+}
+.rece .foot .foot-up,
+.foot-down {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgb(139, 138, 138);
+  font-family: "DM Mono", monospace;
+}
+.rece .foot-down p {
+  font-size: 11px;
+}
+.rece .foot-up .date {
+  color: black;
+}
+/*rece foot done*/
+/*rece all done*/
+/*note start*/
+.cards .note {
+  background: radial-gradient(
+    circle at top right,
+    hsl(22, 72%, 56%) 20%,
+    hsl(18, 62%, 47%) 50%,
+    hsl(15, 69%, 37%) 80%
+  );
+  border-radius: 1rem;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(5deg);
+  transition: transform 0.3s ease;
+  box-shadow: 1px 5px 10px 6px hsl(15deg 67.51% 38.35% / 48%);
+}
+
+.note .note-head {
+  font-family: "DM Mono", monospace;
+  border-top: 1px dotted rgb(207, 205, 205);
+  font-size: 12px;
+  color: hsla(42, 100%, 93%, 0.7);
+  padding-top: 15px;
+}
+
+.note .the-note h1 {
+  margin: 15px 0;
+}
+.note .note-starter {
+  color: hsl(45, 100%, 74%);
+  font-family: "Fraunces", serif;
+  font-style: italic;
+}
+.note h1 {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: normal;
+  color: hsl(42, 100%, 93%);
+}
+.note .the-note .note-blah {
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  color: hsl(42, 100%, 93%);
+}
+.note .room {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  color: hsla(42, 100%, 93%, 0.7);
+}
+.note .la {
+  color: hsl(42, 100%, 93%);
+  font-family: "Fraunces", serif;
+  font-weight: normal;
+  margin: 7px 0px 0px;
+}
+/*note done*/
+/*sparkle start*/
+.cards .cards-foot {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  transform: translate(-50%, -50%);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  color: rgb(139, 138, 138);
+}
+.cards-foot p {
+  padding: 0 10px;
+}
+/*cards foot end*/
+
+/*info start*/
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 60px 0 40px;
+  gap: 10px;
+}
+.info .kid {
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 1rem;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: -1px -2px 8px rgba(51, 51, 51, 0.15);
+  transition: transform 0.2s ease;
+}
+.info .kid:hover {
+  transform: scale(1.03);
+}
+.info .kid .kid-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kid .kid-h-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-size: large;
+}
+.kid .kid-h-right {
+  font-family: "Fraunces", serif;
+  font-size: x-large;
+}
+.info .kid-head img {
+  width: 2em;
+  height: 2em;
+  border-radius: 10px;
+  padding: 5px;
+}
+.info .kid-head .img-key {
+  background-color: hsl(15, 69%, 37%);
+}
+.info .kid-head .img-wi {
+  background-color: hsl(230, 49%, 56%);
+}
+.info .kid-head .img-break {
+  background-color: hsl(340, 48%, 52%);
+}
+.info .kid-head p.arr {
+  color: hsl(15, 69%, 37%);
+}
+.info .kid-head p.wi {
+  color: hsl(230, 49%, 56%);
+}
+.info .kid-head p.break {
+  color: hsl(340, 48%, 52%);
+}
+
+/*info head done*/
+/*info body start*/
+.info .kid-body h3 {
+  font-family: "Fraunces", serif;
+  font-size: x-large;
+  font-weight: normal;
+  margin-bottom: 0px;
+}
+.info .kid-note {
+  font-size: 14px;
+  color: rgb(139, 138, 138);
+  font-family: "DM Mono", monospace;
+  font-weight: lighter;
+  margin: 7px 0;
+}
+.info .kid-blah {
+  font-family: "DM Sans", sans-serif;
+  font-size: large;
+  color: rgb(82, 81, 81);
+}
+.info .kid-blah-wi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.info .kid-blah1,
+.kid-blah2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+  background-color: rgba(163, 163, 163, 0.149);
+  border-radius: 5px;
+  font-family: "DM Sans", sans-serif;
+  color: rgb(82, 81, 81);
+}
+.info button {
+  font-family: "DM Sans", sans-serif;
+  border-radius: 15px;
+  border: 1px solid rgba(139, 138, 138, 0.95);
+  color: rgba(139, 138, 138, 0.95);
+  cursor: pointer;
+}
+.info button:hover {
+  color: white;
+  background-color: hsl(230, 49%, 56%);
+}
+
+.info .kid-blah22 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.info .ans {
+  font-size: medium;
+  font-weight: 300;
+}
+/*info done*/
+/*footer start*/
+.attribution a {
+  color: hsl(340, 48%, 52%);
+}
+.attribution {
+  font-size: medium;
+}
+/*footer end*/
+
+/*responsive design*/
+@media (max-width: 1024px) {
+  body {
+    grid-template-columns: 100px 1fr;
+  }
+  ul li p {
+    display: none;
+  }
+  .side-bar .logo .logo-with {
+    display: none;
+  }
+  .side-bar .without-burger {
+    display: block;
+  }
+  .cards {
+    width: 80%;
+  }
+  .weth-loc .weather .blah {
+    display: none;
+  }
+  .without-burger .burger {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  /* Ensure logo-with appears and logo-w-out hides on tablet and smaller */
+  .without-burger .burger {
+    display: block;
+  }
+  .logo .logo-with {
+    display: block !important;
+  }
+  /* center align logo-with and burger, distribute space between them on tablet and smaller */
+  .logo {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .without-burger .logo-w-out {
+    display: none !important;
+  }
+  nav,
+  .weth-loc {
+    display: none;
+  }
+  .side-bar {
+    padding-bottom: 0;
+  }
+
+  .cards {
+    grid-template-columns: 400px;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    padding-top: 15px;
+    justify-content: center;
+  }
+  .cards::before {
+    display: none;
+  }
+
+  .cards:hover .rece {
+    transform: rotate(-5deg);
+  }
+
+  .cards:hover .note {
+    transform: rotate(5deg);
+  }
+  .cards .cards-foot {
+    display: none;
+  }
+  .info {
+    grid-template-columns: 550px;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .info .kid:hover {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0 10px;
+  }
+
+  .side-bar {
+    padding: 1rem 0.5rem;
+  }
+
+  .cards .rece,
+  .cards .note {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: x-large;
+  }
+
+  .info .kid-head img {
+    width: 1.75em;
+    height: 1.75em;
+  }
+
+  .right button {
+    padding: 7px 10px;
+    font-size: 0.9rem;
+  }
+
+  .cards-foot p {
+    padding: 0 6px;
+  }
+}
